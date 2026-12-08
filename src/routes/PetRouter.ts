@@ -1,10 +1,10 @@
-import { Router } from "express";
+import express from "express";
 import PetController from "../controller/PetController";
 
-const router = Router();
+const router = express.Router();
 
-const petControler = new PetController();
+const petController = new PetController();
 
-router.get("/", petControler.criaPet)
+router.post("/", petController.criaPet);
 
-export default router
+export default router;

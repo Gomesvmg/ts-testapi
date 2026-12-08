@@ -34,8 +34,7 @@
         ],
         "overrides": [
             {
-                "files": ["*.ts"],
-                "files.eol": "\n"
+                "files": ["*.ts"]
             }
         ]
     }
