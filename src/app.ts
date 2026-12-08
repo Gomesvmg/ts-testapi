@@ -1,13 +1,15 @@
-import express, { type Express, type Request, type Response} from './node_modules/express';
+import express, { type Express, type Request, type Response} from 'express';
 
-const app = express();
+const app: Express = express();
 app.use(express.json());
 
-app.get("/", (_: Request, res: Response) => {
+app.get("/", (req: Request, res: Response) => {
   res.send("Bem vindo ao curso de TypeScript!");
 });
 
-function criaPet(id: number, nome: string, especie: string, idade: number, adotado) {
+function criaPet(
+  id: number, nome: string, 
+  especie: string, idade: number, adotado: boolean) {
   return {
     id,
     nome,
