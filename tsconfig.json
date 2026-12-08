@@ -7,8 +7,6 @@
     "noEmitOnError": true,
     "outDir": "./build",
     "allowJs": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
     "strictNullChecks": true,
     "noUnusedLocals": true,
     "strictPropertyInitialization": true,
