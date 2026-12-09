@@ -21,44 +21,53 @@ export default class PetController {
       return res.status(400).json({ error: "Especie inválida" });
     }
 
-    const novoPet = new PetEntity();
-    novoPet.id = geraId()
-    novoPet.adotado = adotado
-    novoPet.especie = especie
-    novoPet.dataDeNascimento = dataDeNascimento
-    novoPet.nome = nome
-
+    const generatedId = geraId()
+    const novoPet = new PetEntity(
+      generatedId,
+      nome,
+      especie,
+      dataDeNascimento,
+      adotado
+    );
 
     this.repository.criaPet(novoPet);
     return res.status(201).json(novoPet);
   }
 
-  listaPet(req: Request, res: Response) {
+  async buscaPetPorId(req: Request, res: Response) {
+    const petEncontrado = await this.repository.buscaPetPorId(Number(req.params.id));
+    if (!petEncontrado) {
+      return res.status(404).json({ erro: "Pet não encontrado" });
+    }
+    return res.status(200).json(petEncontrado)
+  }
+
+  async listaPet(req: Request, res: Response) {
+    const listaDePets = await this.repository.listaPet()
     return res.status(200).json(listaDePets);
   }
 
-  atualizaPet(req: Request, res: Response) {
+  async atualizaPet(req: Request, res: Response) {
     const { id } = req.params;
-    const { nome, dataDeNascimento, especie, adotado } = req.body as TipoPet;
-    const pet = listaDePets.find((pet) => pet.id === Number(id));
-    if (!pet) {
-      return res.status(400).json({ mensagem: "Pet não encontrado" });
+    const { success, message } = await this.repository.atualizaPet(
+      Number(id),
+      req.body as PetEntity
+    );
+
+    if (!success) {
+      return res.status(404).json({ message });
     }
-    pet.nome = nome;
-    pet.dataDeNascimento = dataDeNascimento;
-    pet.especie = especie;
-    pet.adotado = adotado;
-    return res.status(200).json(pet);
+    return res.sendStatus(204);
   }
 
-  deletaPet(req: Request, res: Response) {
+  async deletaPet(req: Request, res: Response) {
     const { id } = req.params;
-    const pet = listaDePets.find((pet) => pet.id === Number(id));
-    if (!pet) {
-      return res.status(400).json({ mensagem: "Pet não encontrado" });
+
+    const { success, message } = await this.repository.deletaPet(Number(id));
+
+    if (!success) {
+      return res.status(404).json({ message });
     }
-    const indice = listaDePets.indexOf(pet);
-    listaDePets.splice(indice, 1);
-    return res.status(204).json();
+    return res.sendStatus(204);
   }
 }
