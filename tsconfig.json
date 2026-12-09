@@ -4,6 +4,8 @@
     "esModuleInterop": true,
     "noImplicitAny": true,
     "outDir": "./build",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
     "noEmitOnError": true
   },
   "include": ["./src/**/*", "./server.ts"]
