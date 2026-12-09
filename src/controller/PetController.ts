@@ -6,12 +6,6 @@ import PetEntity from "../entities/PetEntity";
 
 let listaDePets: Array<TipoPet> = [];
 
-let id = 0;
-function geraId() {
-  id = id + 1;
-  return id;
-}
-
 export default class PetController {
   constructor(private repository: PetRepository) {}
   criaPet(req: Request, res: Response) {
@@ -21,9 +15,7 @@ export default class PetController {
       return res.status(400).json({ error: "Especie inválida" });
     }
 
-    const generatedId = geraId()
     const novoPet = new PetEntity(
-      generatedId,
       nome,
       especie,
       dataDeNascimento,
