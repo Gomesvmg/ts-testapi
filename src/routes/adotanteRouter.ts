@@ -11,4 +11,6 @@ const adotanteController = new AdotanteController(adotanteRepository)
 
 router.post("/", (req, res) => adotanteController.criaAdotante(req, res))
 
+router.patch("/:id", (req, res) => adotanteController.atualizaEndereco(req, res))
+
 export default router;
