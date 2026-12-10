@@ -1,5 +1,5 @@
 import { Repository } from "typeorm";
-import interfacePetRepository from "./InterfacePetRepository";
+import interfacePetRepository from "../models/InterfacePetRepository";
 import PetEntity from "../entities/PetEntity";
 
 export default class PetRepository implements interfacePetRepository {
